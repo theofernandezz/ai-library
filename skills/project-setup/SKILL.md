@@ -7,7 +7,7 @@ description: |
 license: MIT
 metadata:
   author: ai-library
-  version: "1.1"
+  version: "1.2"
   scope: [root]
   auto_invoke:
     - "Setting up a new project"
@@ -101,6 +101,28 @@ Suggested phrasing per category (adapt to what you already see in the repo, don'
 
 ---
 
+## Verify skill
+
+Give Claude a way to check a change works end to end, not only through unit tests: write `.claude/skills/verify/SKILL.md` in the project. `verifier` uses it as evidence for acceptance criteria. Fill it from the repo (`package.json` scripts, Playwright config, seed files); ask only what the repo doesn't show, like a test account.
+
+```markdown
+---
+name: verify
+description: How to run this app and check a change works end to end. Use before calling a change done.
+---
+
+## Start
+<command that boots the app, port, seed data, test account>
+
+## Check
+<how to drive it — Playwright, curl, simulator — the flows that matter and what "works" looks like>
+
+## Pass/fail
+<the commands whose exit code decides it: e2e suite, typecheck, build>
+```
+
+---
+
 ## When to Update
 
 Update your `CLAUDE.md` project context when:
@@ -124,4 +146,4 @@ The signal that context is missing: Claude gives you technically correct code th
 
 ---
 
-*Skill Version: 1.1.0 | Meta-skill — not technology-specific*
+*Skill Version: 1.2.0 | Meta-skill — not technology-specific*

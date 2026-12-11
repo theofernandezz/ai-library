@@ -6,7 +6,7 @@ description: |
 license: MIT
 metadata:
   author: ai-library
-  version: "3.0"
+  version: "3.1"
   scope: [root, testing]
   requires:
     node: ">=20.0.0"
@@ -190,6 +190,10 @@ afterEach(() => {
   vi.restoreAllMocks()  // restores manual spies (vi.spyOn)
 })
 ```
+
+### 6. Never Paper Over a Flaky Test
+
+No `.skip`, no added sleeps, no retries until it passes — a flaky test that gets rerun teaches everyone to rerun instead of fixing the code. Find the root cause; if you can't, delete the test and say why in the commit message.
 
 ---
 
@@ -416,6 +420,18 @@ describe('createProject', () => {
     expect(result.success).toBe(false)
     expect(result.error?.fields?.name).toBeDefined()
   })
+})
+```
+
+### 8. Property Tests for Invariants
+
+When a rule must hold for every input — encode/decode round-trips, a balance that never goes negative, an idempotent operation, an optimized function that must match a naive one — state the property and let the library generate the inputs. They find the edge cases an example-based test written by the same author misses. Needs `fast-check` — a new dependency, so ask before adding it.
+
+```typescript
+import fc from 'fast-check'
+
+it('decode(encode(x)) returns x', () => {
+  fc.assert(fc.property(fc.string(), (s) => expect(decode(encode(s))).toBe(s)))
 })
 ```
 

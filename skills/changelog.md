@@ -6,6 +6,18 @@
 
 ---
 
+## Verification by evidence: spec-driven v1.6, testing v3.1, project-setup v1.2 (2026-12-11)
+
+From "How the Claude Code team thinks about verification" (claude.dev, 2026-11-16).
+
+| Change | Affects |
+|--------|---------|
+| `verifier` accepts a run of the app (the project's `verify` skill) as evidence, not only a test; tags findings Important / Nit / Pre-existing; on a correction round gets its previous findings and rechecks those | `.claude/agents/verifier.md`, `spec-driven` |
+| `project-setup` adds a `.claude/skills/verify/SKILL.md` template: how to boot the app, drive it, and what decides pass/fail | New and onboarded projects |
+| `testing`: flaky tests are fixed or deleted with a reason — never skipped, slept or retried; property tests (`fast-check`, ask before adding) for invariants | Test writing |
+
+---
+
 ## spec-driven v1.5, less ritual in agents and rules (2026-12-11)
 
 Following Anthropic's "Unhobbling agent harnesses" guidance (2026-12-08): goal, reasons and completion criteria instead of rituals and boosters.
