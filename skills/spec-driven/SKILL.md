@@ -7,7 +7,7 @@ description: |
 license: MIT
 metadata:
   author: ai-library
-  version: "1.6"
+  version: "1.7"
   scope: [root]
   auto_invoke:
     - "About to delegate a non-trivial or multi-domain task to a subagent"
@@ -48,7 +48,7 @@ Criteria:
 ```
 
 1. Build the smallest usable step against the criteria.
-2. Run the gate (tests/build); if a subagent built it, run `verifier`.
+2. Run the gate: tests, build, and the app if the change shows there.
 3. Revisit the Vision: is this enough, or does it need a bigger vehicle? Update it, then next step.
 
 The mini-spec lives in the prompt/chat. Persist it to `specs/<slug>.md` only when you delegate it to a subagent or `verifier` — same rule as below. If a step touches anything costly to revert, stop and switch to spec-first.
@@ -98,7 +98,7 @@ Pass each subagent only its slice of the spec, `## Why` included — never the o
 
 ### Verifying
 
-`verifier` receives the spec (or the relevant slice) plus the diff. It checks each criterion PASS/FAIL; a criterion with no evidence (a test, or a run of the app) is a FAIL. See `.claude/agents/verifier.md`.
+`verifier` runs on spec-first work that is costly to revert, or when the user asks for a review — not on routine changes, where a benchmark found the same results without it at +43% cost. It receives the spec (or the relevant slice) plus the diff. It checks each criterion PASS/FAIL; a criterion with no evidence (a test, or a run of the app) is a FAIL. See `.claude/agents/verifier.md`.
 
 - **Why it exists:** a fresh-context pass catches what the implementer's own context can't — especially when a previously-failing gate (tests, build, lint) now passes, the classic sign of scope drift or a test quietly weakened to pass.
 - **Freeze the candidate:** capture `git diff` yourself right after the subagent reports done and pass that exact output — don't let `verifier` re-derive it from the live repo, where something may have shifted since.

@@ -6,6 +6,14 @@
 
 ---
 
+## Conditional verifier: spec-driven v1.7 (2026-12-11)
+
+| Change | Affects |
+|--------|---------|
+| `verifier` runs only on spec-first work that is costly to revert (auth/RLS, payments, schema/migrations, public contracts) or when the user asks. A benchmark (8 tasks incl. 3 trap tasks × 3 runs, Opus 5.5) got 100% without it on every task; with it, +43% cost and +63% time, no gain. Routine changes: tests, typecheck, lint and the running app | `CLAUDE.md`, `AGENTS.md`, `spec-driven` |
+
+---
+
 ## ui-engineering v3.4, split into core + references (2026-12-11)
 
 | Change | Affects |

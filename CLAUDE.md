@@ -36,7 +36,7 @@ Inline like any other change. When one is delegated (see above): sequential (`da
 
 ## Verification before "done"
 
-Run `verifier` after a fix, feature, or refactor — skip it for docs/comments/formatting only. Always run it for auth, payments, data mutations, and migrations (`model: opus` for auth, payments, migrations). Freeze the candidate first: capture `git diff` yourself and pass it with the spec — never the implementer's reasoning. One correction round; if the same criterion fails again, stop and report to the user. Details in `spec-driven`.
+Before calling a change done, run its checks: tests, typecheck, lint, and the app itself when the change shows there (the project's `verify` skill, if it has one). Run `verifier` only when a spec has acceptance criteria for something costly to revert — auth/RLS, payments, schema/migrations, public contracts (`model: opus` for the first three) — or the user asks for a review. On routine changes a benchmark (8 tasks × 3 runs, Opus 5.5) found the same results without it, at +43% cost. When it runs, freeze the candidate first: capture `git diff` yourself and pass it with the spec — never the implementer's reasoning. One correction round; if the same criterion fails again, stop and report to the user. Details in `spec-driven`.
 
 ---
 

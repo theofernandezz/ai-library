@@ -54,7 +54,7 @@ Domain → agent: UI/Frontend → ui · Backend/Server → backend · Authentica
 
 ### Verification before "done"
 
-After a fix, feature, or refactor (not docs/comments/formatting), review the change with fresh context, following [`agents/verifier.md`](agents/verifier.md). Always do it for auth, payments, data mutations, and migrations. Capture `git diff` yourself and pass only that diff plus the request or spec — never your reasoning about the code. If your tool supports subagents, run `verifier` as one; otherwise use a new chat. One correction round: if the same criterion fails again, stop and report to the user.
+Before calling a change done, run its checks: tests, typecheck, lint, and the app itself when the change shows there. Review it with fresh context, following [`agents/verifier.md`](agents/verifier.md), only when a spec has acceptance criteria for something costly to revert (auth/RLS, payments, schema/migrations, public contracts) or the user asks for a review — on routine changes it costs more without changing the result. Capture `git diff` yourself and pass only that diff plus the request or spec — never your reasoning about the code. If your tool supports subagents, run `verifier` as one; otherwise use a new chat. One correction round: if the same criterion fails again, stop and report to the user.
 
 ---
 
