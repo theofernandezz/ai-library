@@ -1,8 +1,7 @@
 ---
 name: security
 description: |
-  Security patterns for SaaS applications: input validation, XSS/CSRF prevention, auth, and secure headers.
-  Trigger: Activated when handling user input, auth, or security-related code.
+  App security: Zod input validation on the server, auth checks (requireAuth, requireRole), XSS and CSRF, secure headers, secrets. Use when handling user input, auth, permissions, or anything security-sensitive.
 license: MIT
 metadata:
   author: ai-library

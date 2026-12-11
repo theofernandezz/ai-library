@@ -1,11 +1,7 @@
 ---
 name: feedback-loop
 description: |
-  Meta-skill for continuous improvement of the AI library. Files a GitHub issue on
-  theofernandezz/ai-library when skills fail, are missing, or are stale, once the user
-  agrees to a suggestion made at the end of the reply. Falls back to a local
-  skills/improvements.md entry if gh isn't available.
-  Trigger: The user agreed to file a signal suggested at the end of a reply.
+  Files a GitHub issue on theofernandezz/ai-library about a skill that was missing, stale or wrong, falling back to skills/improvements.md without gh. Use when the user agrees to file a signal suggested at the end of a reply.
 license: MIT
 metadata:
   author: ai-library

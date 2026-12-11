@@ -1,9 +1,7 @@
 ---
 name: spec-driven
 description: |
-  Meta-skill for the orchestrator: size the spec to the cost of being wrong. Inline for clear
-  reversible work, a mini-spec + incremental loop for reversible-but-uncertain work, a full
-  persisted spec for anything costly to revert or split across subagents.
+  Sizes the spec to the cost of being wrong: none for clear reversible work, a mini-spec for uncertain work, a persisted spec for anything costly to revert or handed to a subagent, and when to run verifier. Use before a non-trivial or ambiguous task, a full-stack feature, or delegating.
 license: MIT
 metadata:
   author: ai-library

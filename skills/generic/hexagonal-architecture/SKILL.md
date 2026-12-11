@@ -1,12 +1,7 @@
 ---
 name: hexagonal-architecture
 description: |
-  Modular hexagonal architecture for Next.js: the app is split into modules that talk to the outside
-  only through one public interface (index.ts) and never import each other. Inside a module,
-  domain/application depend on ports (interfaces); adapters implement them. Boundaries are enforced
-  by ESLint, not by convention. No DI container.
-  Trigger: Activated when asked for hexagonal/ports-adapters/clean/modular architecture, when creating
-  a module, or when integrating an external service (payments, email, storage) that must be swappable.
+  Modular hexagonal architecture for Next.js: modules exposed through one index.ts, ports and adapters, boundaries enforced by ESLint, no DI container. Use when the project's CLAUDE.md declares hexagonal or modular architecture, when creating a module, or when integrating a swappable external service (payments, email, storage).
 license: MIT
 metadata:
   author: ai-library

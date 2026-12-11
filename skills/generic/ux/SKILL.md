@@ -1,9 +1,7 @@
 ---
 name: ux
 description: |
-  Practical UX rules for product interfaces: flows, information hierarchy, CRUD dashboards,
-  forms, error prevention, and recovery states.
-  Trigger: Activated when designing or refactoring user flows, dashboards, forms, and interaction models.
+  Product UX rules: user flows, information hierarchy, CRUD dashboards, forms, error prevention, empty and recovery states. Use when designing or reworking a flow, a dashboard, a form or an interaction.
 license: MIT
 metadata:
   author: ai-library

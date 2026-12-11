@@ -1,8 +1,7 @@
 ---
 name: i18n
 description: |
-  Multi-language support patterns with next-intl for Next.js App Router applications.
-  Trigger: Activated when working with translations, locales, or multi-language features.
+  Multi-language Next.js App Router apps with next-intl: locale routing, translation messages, language switcher. Use when adding translations or a new locale, or building any multi-language feature.
 license: MIT
 metadata:
   author: ai-library

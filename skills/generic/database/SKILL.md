@@ -1,8 +1,7 @@
 ---
 name: database
 description: |
-  Production patterns for Supabase with RLS, Zod schemas, service layer, and Postgres optimization.
-  Trigger: Activated when working with database schemas, migrations, or Supabase queries.
+  Supabase and Postgres: RLS policies, typed queries, Zod schemas, service layer, indexes and query performance. Use in Supabase projects when creating tables, migrations, RLS policies or queries (Prisma projects use the prisma skill).
 license: MIT
 metadata:
   author: ai-library (merged with supabase/agent-skills)

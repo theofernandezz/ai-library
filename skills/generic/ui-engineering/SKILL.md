@@ -1,9 +1,7 @@
 ---
 name: ui-engineering
 description: |
-  Premium UI patterns with distinctive aesthetics. Anti "AI slop" design principles.
-  Combines Tailwind v4, Shadcn UI, and Aceternity UI.
-  Trigger: Activated when creating/styling components or working on UI patterns.
+  Distinctive UI with Tailwind v4, shadcn/ui and Aceternity that avoids generic "AI slop" design. Use when building or styling components or pages, landing or hero sections, or any visual design work.
 license: MIT
 metadata:
   author: ai-library (merged with anthropics/skills frontend-design)

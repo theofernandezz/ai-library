@@ -1,8 +1,7 @@
 ---
 name: accessibility
 description: |
-  Accessibility patterns for inclusive web applications. WCAG 2.1 AA compliance, ARIA, keyboard navigation.
-  Trigger: Activated when creating interactive components, forms, navigation, or discussing accessibility.
+  Accessible web UI: WCAG 2.1 AA, ARIA, keyboard navigation, focus management, screen readers. Use when building interactive components, forms, menus, dialogs or navigation, or when the user mentions accessibility or a11y.
 license: MIT
 metadata:
   author: ai-library (merged with web-design-guidelines)

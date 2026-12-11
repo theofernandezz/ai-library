@@ -1,8 +1,7 @@
 ---
 name: state-management
 description: |
-  Client-side state management patterns. Decision matrix for Zustand vs Context vs URL state.
-  Trigger: Activated when managing shared state, creating stores, or discussing global state.
+  Client state choices: URL state vs Context vs Zustand, with a decision matrix. Use when state is shared across components, when creating a store, or deciding where state should live.
 license: MIT
 metadata:
   author: ai-library

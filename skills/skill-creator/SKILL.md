@@ -1,8 +1,7 @@
 ---
 name: skill-creator
 description: |
-  Template and instructions for creating new skills following the library's standards.
-  Trigger: Activated when user asks to "create a new skill" or "add a new rule".
+  Template and rules for adding a skill to this library. Use when the user asks to create a new skill or add a new rule to the library.
 license: MIT
 metadata:
   author: ai-library

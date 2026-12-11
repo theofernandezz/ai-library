@@ -1,9 +1,7 @@
 ---
 name: prisma
 description: |
-  Production Prisma patterns with PostgreSQL and Neon serverless.
-  Covers schema design, client singleton, service layer, transactions, and migrations.
-  Trigger: Activated when working with Prisma schema, queries, migrations, or database models.
+  Prisma on PostgreSQL and Neon: schema conventions, client singleton, service layer, typed selects, transactions, migrations. Use in Prisma projects when editing schema.prisma, writing queries or running migrations.
 license: MIT
 metadata:
   author: ai-library

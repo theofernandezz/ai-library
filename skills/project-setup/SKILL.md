@@ -1,9 +1,7 @@
 ---
 name: project-setup
 description: |
-  Meta-skill for documenting project-specific context in CLAUDE.md so Claude
-  can make decisions consistent with the project's history, stack, and constraints.
-  Trigger: When starting a new project or onboarding to an existing one.
+  Fills in CLAUDE.md's Project Context (commands, key decisions, domain terms, gotchas, constraints) through a short interview, with templates for a verify skill and a Stop hook. Use when starting or onboarding a project, or when the Project Context section is still empty.
 license: MIT
 metadata:
   author: ai-library

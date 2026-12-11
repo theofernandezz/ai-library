@@ -1,9 +1,7 @@
 ---
 name: env-config
 description: |
-  Patterns for validating and managing environment variables with Zod at startup.
-  Fail fast with clear errors before the app reaches runtime with missing config.
-  Trigger: Activated when working with .env files, process.env, or environment configuration.
+  Environment variables validated with Zod at startup, server vs NEXT_PUBLIC separation, fail fast on missing config. Use when adding or reading an env var, editing .env files, or touching process.env.
 license: MIT
 metadata:
   author: ai-library

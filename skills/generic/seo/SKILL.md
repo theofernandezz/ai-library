@@ -1,8 +1,7 @@
 ---
 name: seo
 description: |
-  SEO patterns for Next.js applications. Meta tags, structured data, sitemaps, Open Graph.
-  Trigger: Activated when working on meta tags, SEO, or search optimization.
+  SEO for Next.js: page metadata and Open Graph, structured data (JSON-LD), sitemaps and robots. Use when adding page metadata or social previews, a sitemap, or working on search ranking.
 license: MIT
 metadata:
   author: ai-library

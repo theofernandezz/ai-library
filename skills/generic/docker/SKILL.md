@@ -1,11 +1,7 @@
 ---
 name: docker
 description: |
-  Dockerfile and docker-compose patterns for Next.js apps: cache-friendly multi-stage production
-  images (standalone output, non-root), no secrets baked into layers, and a dev container that
-  hot-reloads without the node_modules bind-mount trap.
-  Trigger: Activated when writing a Dockerfile, docker-compose.yml or .dockerignore, or when
-  containerizing a Next.js app or setting up local development with Docker.
+  Dockerfiles and docker-compose for Next.js: multi-stage standalone images, non-root, no secrets in layers, a hot-reloading dev container. Use when writing a Dockerfile, docker-compose.yml or .dockerignore, or containerizing the app.
 license: MIT
 metadata:
   author: ai-library

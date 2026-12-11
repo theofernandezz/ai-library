@@ -1,8 +1,7 @@
 ---
 name: react-native
 description: |
-  Production patterns for React Native apps using Expo/CLI, navigation, platform APIs, and mobile performance.
-  Trigger: Activated when building or editing React Native or Expo screens, components, and app infrastructure.
+  React Native and Expo apps: navigation, platform differences, native APIs, lists and mobile performance, accessibility. Use when building or editing React Native or Expo screens, components or app setup.
 license: MIT
 metadata:
   author: ai-library

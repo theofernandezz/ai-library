@@ -1,9 +1,7 @@
 ---
 name: local-delegation
 description: |
-  Peer handoff of small, mechanical tasks to an opencode session running a local Ollama model,
-  coordinated through Herdr — for work too small to be worth Claude tokens.
-  Trigger: About to hand boilerplate, a mechanical rename, or a test stub to the local model.
+  Hands small, mechanical tasks to an opencode session on a local Ollama model through Herdr, for work too small to be worth Claude tokens. Use when about to hand off boilerplate, a mechanical rename or a test stub.
 license: MIT
 metadata:
   author: ai-library

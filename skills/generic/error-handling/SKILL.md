@@ -1,8 +1,7 @@
 ---
 name: error-handling
 description: |
-  Production-grade error handling, logging, and recovery patterns for robust SaaS applications.
-  Trigger: Activated when handling errors, creating try/catch, or implementing error boundaries.
+  Error handling for Next.js apps: typed AppError classes, safe messages to users, logging, error.tsx boundaries and recovery. Use when writing try/catch, returning errors from Server Actions, logging, or adding error boundaries.
 license: MIT
 metadata:
   author: ai-library

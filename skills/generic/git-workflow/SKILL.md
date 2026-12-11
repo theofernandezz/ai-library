@@ -1,8 +1,7 @@
 ---
 name: git-workflow
 description: |
-  Standardized Git workflow with Conventional Commits, branching strategy, and PR practices.
-  Trigger: Activated when making commits, creating branches, or discussing Git workflow.
+  Conventional Commits, branch naming, atomic commits, PR template and merge strategy. Use when committing, creating a branch, opening a pull request or merging.
 license: MIT
 metadata:
   author: ai-library

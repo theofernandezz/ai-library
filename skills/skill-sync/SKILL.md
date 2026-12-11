@@ -1,8 +1,7 @@
 ---
 name: skill-sync
 description: |
-  Checks that every skill in skills/generic/ is registered where agents and people look for it.
-  Trigger: When creating or modifying a skill, or when a skill is missing from an index.
+  Checks that every skill in skills/generic/ is registered in the indexes. Use after creating, renaming or removing a skill, or when a skill is missing from an index.
 license: MIT
 metadata:
   author: ai-library

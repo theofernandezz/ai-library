@@ -1,9 +1,7 @@
 ---
 name: email
 description: |
-  Patterns for transactional emails with Resend and React Email: typed templates, sending from
-  Server Actions/services, idempotency, and delivery event handling.
-  Trigger: Activated when sending transactional emails or building email templates.
+  Transactional email with Resend and React Email: typed templates, sending from Server Actions, idempotency, delivery webhooks. Use when the app sends an email (welcome, password reset, receipt, notification) or when building an email template.
 license: MIT
 metadata:
   author: ai-library

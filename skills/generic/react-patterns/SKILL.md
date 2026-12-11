@@ -1,8 +1,7 @@
 ---
 name: react-patterns
 description: |
-  Modern React 19 patterns, hooks design, composition, and state management for 2026.
-  Trigger: Activated when creating React components, hooks, or discussing React architecture.
+  React 19 component and hook design: composition, compound components, custom hooks, useActionState, Suspense. Use when writing React components or hooks, or designing a component's API.
 license: MIT
 metadata:
   author: ai-library

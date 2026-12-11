@@ -1,8 +1,7 @@
 ---
 name: nextjs-core
 description: |
-  Production patterns for Next.js 16 with App Router architecture.
-  Trigger: Activated when working with app/ directory, routes, layouts, or server actions.
+  Next.js 16 App Router: Server vs Client Components, Server Actions, data fetching, revalidation, layouts, loading.tsx and error.tsx, proxy.ts. Use when working in app/, or creating routes, pages, layouts or Server Actions.
 license: MIT
 metadata:
   author: ai-library

@@ -1,8 +1,7 @@
 ---
 name: api-design
 description: |
-  REST API patterns for Next.js 16 with App Router. Server Actions first, API Routes for external integrations.
-  Trigger: Activated when creating API endpoints, webhooks, or external integrations.
+  Next.js 16 API design: Server Actions for internal calls, Route Handlers only for external consumers and webhooks. Use when creating an endpoint, a webhook, a public API or an integration with an external service.
 license: MIT
 metadata:
   author: ai-library

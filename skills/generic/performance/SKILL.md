@@ -1,8 +1,7 @@
 ---
 name: performance
 description: |
-  Performance patterns for fast web applications. Core Web Vitals, lazy loading, image optimization.
-  Trigger: Activated when optimizing performance, loading times, or Core Web Vitals.
+  Web performance and Core Web Vitals: next/image, next/font, lazy loading, bundle size, React Compiler. Use when a page is slow, when optimizing LCP, INP or CLS, or when loading images, fonts or heavy components.
 license: MIT
 metadata:
   author: ai-library

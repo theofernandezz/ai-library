@@ -1,8 +1,7 @@
 ---
 name: testing
 description: |
-  Production testing patterns with Vitest and Testing Library for reliable SaaS applications.
-  Trigger: Activated when creating or editing test files.
+  Tests with Vitest, Testing Library and MSW: behavior-first tests, async patterns, mocking, Server Action tests, flaky tests, property tests. Use when writing, fixing or running tests, including tests for a new feature.
 license: MIT
 metadata:
   author: ai-library

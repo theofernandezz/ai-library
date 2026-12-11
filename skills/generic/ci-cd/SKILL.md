@@ -1,10 +1,7 @@
 ---
 name: ci-cd
 description: |
-  GitHub Actions workflow design for apps whose tests run against a real backing service: least-privilege
-  permissions, a concurrency guard for shared external state, pinned actions, cheap-checks-first ordering,
-  and an evidence-first order for debugging CI-only failures.
-  Trigger: Activated when creating or editing .github/workflows, setting up CI, or debugging a failing CI run.
+  GitHub Actions for apps whose tests hit a real backing service: least-privilege permissions, concurrency guards, pinned actions, cheap checks first, and debugging CI-only failures. Use when creating or editing .github/workflows or fixing a failing CI run.
 license: MIT
 metadata:
   author: ai-library
