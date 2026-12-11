@@ -6,6 +6,19 @@
 
 ---
 
+## spec-driven v1.5, less ritual in agents and rules (2026-12-11)
+
+Following Anthropic's "Unhobbling agent harnesses" guidance (2026-12-08): goal, reasons and completion criteria instead of rituals and boosters.
+
+| Change | Affects |
+|--------|---------|
+| Spec template gains a one-line `## Why`, passed to subagents with their slice | New `specs/*.md` |
+| "Before finishing" self-check lists removed from the 7 domain agents; every item was already stated in the agent body or its skills (the `git` PR-title rule moved into the body) | `.claude/agents/`, generated `agents/` and `.omp/agents/` |
+| `CLAUDE.md` Global Rules state why each applies; Next.js rules scoped to Next.js projects; imports/naming defer to an existing project convention | Every deployed project's `CLAUDE.md` (re-deploy to pick it up) |
+| Shouted MUST/NEVER/CRITICAL in `database` and `ui-engineering` reworded with the reason | Wording only |
+
+---
+
 ## spec-driven v1.4, inline-by-default delegation (2026-10-24)
 
 | Change | Affects |

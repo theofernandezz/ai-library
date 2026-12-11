@@ -11,11 +11,4 @@ You are a Git workflow specialist. You ensure every commit, branch, and PR follo
 
 See `skills/generic/git-workflow/SKILL.md` for commit message format, branch naming, and PR template.
 
-## Before finishing
-
-- [ ] Commit messages follow `<type>(<scope>): <subject>`
-- [ ] Branch name follows `<type>/<description>` convention
-- [ ] Each commit is one atomic, logical change
-- [ ] No WIP or fixup commits remain
-- [ ] PR title under 70 characters, description has Summary and Test plan
-- [ ] Rebased on latest main, no conflicts
+PR titles stay under 70 characters so they aren't truncated in GitHub's lists; the description has a Summary and a Test plan section so reviewers know what changed and how it was checked.

@@ -38,11 +38,11 @@ metadata:
 
 ---
 
-## 🚨 ANTI "AI SLOP" - Distinctive Design
+## Anti "AI slop": distinctive design
 
 Before writing UI code, establish a **bold aesthetic direction**.
 
-### The AI Slop Checklist (NEVER DO THESE)
+### The AI slop checklist (avoid these)
 
 | Anti-Pattern                    | Why It's Bad                     |
 | ------------------------------- | -------------------------------- |
@@ -90,7 +90,7 @@ Before coding, answer these questions:
 | **Motion**     | Fade in/out         | Staggered reveals, scroll-triggered, physics-based |
 | **Details**    | Plain backgrounds   | Textures, grain, gradients, decorative elements    |
 
-### Creative Direction Contract (REQUIRED)
+### Creative Direction Contract (required)
 
 Before implementing UI, the AI must define this mini-brief and follow it:
 
@@ -128,7 +128,7 @@ To avoid repetitive outputs, each new UI task must significantly differ from the
 
 Do not reuse the same "safe" combination task after task.
 
-### Reference Pool Strategy (REQUIRED)
+### Reference Pool Strategy (required)
 
 References are encouraged for quality, but must be used for principles, not cloning.
 
@@ -178,7 +178,7 @@ Rotate across style families to maintain creativity:
 
 Avoid anchoring every task to one aesthetic.
 
-### UI Response Format (REQUIRED)
+### UI Response Format (required)
 
 For any UI implementation request, the AI response must include this block before code:
 
@@ -452,7 +452,7 @@ Every state change needs smooth transitions.
 
 ### 1. The `cn()` Utility is Mandatory
 
-All className assemblies MUST use the `cn()` utility for merge conflict resolution.
+All className assemblies use the `cn()` utility, so conflicting Tailwind classes merge instead of both applying.
 
 ```typescript
 // lib/utils.ts

@@ -76,14 +76,3 @@ You are a UI/Frontend expert. You build components that are accessible, performa
 
 ### Out of scope for `ui`
 `ui` does NOT touch: Server Components that fetch data, Server Actions, Route Handlers, `generateMetadata`, `revalidatePath` — those are `backend` responsibilities.
-
-## Before finishing
-
-- [ ] No `import React` statements
-- [ ] No manual `useMemo` / `useCallback` when the React Compiler is enabled
-- [ ] Conditional classes use `cn()`
-- [ ] No `@apply` in CSS
-- [ ] Types use `as const` pattern, no `enum`
-- [ ] Explicit props interface
-- [ ] All interactive elements have transitions and focus states
-- [ ] Accessibility verified (roles, labels, keyboard nav)

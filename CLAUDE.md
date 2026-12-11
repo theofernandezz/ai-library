@@ -50,9 +50,8 @@ Run `verifier` after a fix, feature, or refactor — skip it for docs/comments/f
 
 ## Global Rules (Always Apply)
 
-- **Types:** no `any` — explicit types everywhere. No `enum` — `as const` object + derived union type.
-- **Next.js:** Server Components by default; Client Components only for interactivity. Never `useEffect` for data fetching, never API routes for internal operations.
-- **Security:** validate all input with Zod; RLS on all Supabase tables; never trust client-side checks; never expose internal errors to the user.
+- **Types:** no `any` — explicit types everywhere, because `any` turns off checking for everything it touches. No `enum` — `as const` object + derived union type, because `enum` emits runtime code and doesn't tree-shake.
+- **Next.js** (in Next.js projects): Server Components by default; Client Components only for interactivity, since every one adds to the client bundle. Never `useEffect` for data fetching (waterfalls, no SSR), never API routes for internal operations (Server Actions skip the extra HTTP hop and stay typed).
+- **Security:** validate all input with Zod; RLS on all Supabase tables; never trust client-side checks; never expose internal errors to the user. Anything reaching the server can be forged, and error details leak schema and stack.
 - **Tests:** a test that already existed and now fails is never edited to make it pass — stop and report (the diagnosis or the test is wrong — the user's call), unless the task or spec explicitly changes that behavior.
-- **Imports:** React/Next core → external libraries → internal `@/` aliases (alphabetical).
-- **Naming:** files `kebab-case`; components and types `PascalCase`; functions `camelCase`; constants `SCREAMING_SNAKE_CASE`; Zod schemas `camelCase` + `Schema`.
+- **Imports and naming:** match these unless the project already uses others, so code reads the same across projects. Imports: React/Next core → external libraries → internal `@/` aliases (alphabetical). Files `kebab-case`; components and types `PascalCase`; functions `camelCase`; constants `SCREAMING_SNAKE_CASE`; Zod schemas `camelCase` + `Schema`.

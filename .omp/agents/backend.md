@@ -64,12 +64,3 @@ lib/
 ├── validations/    # Zod schemas
 └── supabase/       # Server + client instances
 ```
-
-## Before finishing
-
-- [ ] All inputs validated with Zod
-- [ ] Auth check at start of each Server Action
-- [ ] Service layer used for business logic
-- [ ] RLS defined for new tables
-- [ ] Error handling uses AppError classes
-- [ ] No internal error details exposed

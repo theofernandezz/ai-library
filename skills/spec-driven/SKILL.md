@@ -7,7 +7,7 @@ description: |
 license: MIT
 metadata:
   author: ai-library
-  version: "1.4"
+  version: "1.5"
   scope: [root]
   auto_invoke:
     - "About to delegate a non-trivial or multi-domain task to a subagent"
@@ -65,6 +65,9 @@ The mini-spec lives in the prompt/chat. Persist it to `specs/<slug>.md` only whe
 ## Outcome
 One or two sentences: what the user can do once this ships.
 
+## Why
+One line: the problem or reason behind it — lets the implementer make the calls the spec doesn't cover.
+
 ## Scope
 Files/areas this touches. Specific enough that "is this in scope" has an obvious answer.
 
@@ -91,7 +94,7 @@ Costly-to-revert decisions (schema, auth, contracts) still get fixed in the firs
 
 ### Delegating
 
-Pass each subagent only its slice of the spec — never the orchestrator's reasoning about *why*. Sequential steps (`data` → `backend` → `ui`) each get the previous step's concrete output (paths, exported names) added to their slice; the spec fixes intent, not implementation. See `CLAUDE.md`'s "Delegation".
+Pass each subagent only its slice of the spec, `## Why` included — never the orchestrator's own reasoning about the code. Sequential steps (`data` → `backend` → `ui`) each get the previous step's concrete output (paths, exported names) added to their slice; the spec fixes intent, not implementation. See `CLAUDE.md`'s "Delegation".
 
 ### Verifying
 
@@ -114,6 +117,8 @@ A full-stack feature, `specs/export-projects-csv.md`:
 ```markdown
 ## Outcome
 Authenticated user downloads their own projects as CSV from the dashboard.
+## Why
+Users copy project data into spreadsheets by hand for client reports.
 ## Scope
 Server Action `exportProjectsCsv()` in lib/actions/projects.ts; button in
 components/projects/project-list.tsx.

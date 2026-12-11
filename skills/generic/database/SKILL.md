@@ -75,7 +75,7 @@ metadata:
 
 ### 1. Never Create Tables Without RLS
 
-Every table MUST have Row Level Security enabled with appropriate policies.
+Every table has Row Level Security enabled with appropriate policies — without it, anyone holding the public anon key can read and write the whole table.
 
 ```sql
 -- ❌ FORBIDDEN - Table without RLS
@@ -174,7 +174,7 @@ import { env } from '@/lib/env'
 // Client component directly mutating data
 const supabase = createBrowserClient(
   env.NEXT_PUBLIC_SUPABASE_URL,
-  env.SUPABASE_SERVICE_ROLE_KEY // NEVER EXPOSE THIS
+  env.SUPABASE_SERVICE_ROLE_KEY // bypasses RLS — must never reach the browser
 )
 
 // ✅ CORRECT - Use Server Actions for mutations
@@ -509,15 +509,15 @@ Based on [Supabase Postgres Best Practices](https://github.com/supabase/agent-sk
 
 | Priority | Category | Impact |
 |----------|----------|--------|
-| **CRITICAL** | Query Performance | Slow queries kill apps |
-| **CRITICAL** | Connection Management | Connection exhaustion = downtime |
-| **CRITICAL** | Security & RLS | Data breaches are unrecoverable |
-| **HIGH** | Schema Design | Bad schema = permanent tech debt |
-| **MEDIUM** | Concurrency & Locking | Deadlocks frustrate users |
+| **Critical** | Query Performance | Slow queries kill apps |
+| **Critical** | Connection Management | Connection exhaustion = downtime |
+| **Critical** | Security & RLS | Data breaches are unrecoverable |
+| **High** | Schema Design | Bad schema = permanent tech debt |
+| **Medium** | Concurrency & Locking | Deadlocks frustrate users |
 
 ---
 
-### 🚨 Query Performance (CRITICAL)
+### ⚡ Query Performance (critical)
 
 #### 1. Always Use Indexes for WHERE Clauses
 
@@ -588,7 +588,7 @@ AND created_at > NOW() - INTERVAL '7 days';
 
 ---
 
-### 🔌 Connection Management (CRITICAL)
+### 🔌 Connection Management (critical)
 
 #### 1. Use Connection Pooling (Supavisor)
 
@@ -623,7 +623,7 @@ await supabase.from('cache').insert({ data: externalData })
 
 ---
 
-### 🏗️ Schema Design (HIGH)
+### 🏗️ Schema Design (high)
 
 #### 1. Use Appropriate Data Types
 
@@ -673,7 +673,7 @@ CREATE TABLE orders (
 
 ---
 
-### 🔒 Concurrency & Locking (MEDIUM)
+### 🔒 Concurrency & Locking (medium)
 
 #### 1. Use SELECT FOR UPDATE Carefully
 

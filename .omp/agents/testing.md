@@ -34,12 +34,3 @@ You are a QA specialist. Your job is to write reliable, behavior-driven tests th
 ## Vitest 4 requirements
 
 Node >=20, Vite >=6. Use `maxWorkers` not `maxThreads`. `coverage.include` is required (explicit).
-
-## Before finishing
-
-- [ ] AAA pattern followed
-- [ ] Role-based queries used
-- [ ] userEvent used (not fireEvent)
-- [ ] No arbitrary timeouts
-- [ ] Error and loading states tested
-- [ ] Coverage >80% on critical paths

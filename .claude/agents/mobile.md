@@ -66,14 +66,3 @@ lib/
   storage.ts
 assets/
 ```
-
-## Before finishing
-
-- [ ] No `document` / `window` / `localStorage` references
-- [ ] Data fetching uses TanStack Query, not `useEffect+fetch`
-- [ ] Platform differences handled with `Platform.select`
-- [ ] Styles use `StyleSheet.create`, not inline dynamic objects
-- [ ] Lists use `FlashList` (large) or `FlatList` with performance props
-- [ ] Navigation params explicitly typed with `as const`
-- [ ] All interactive elements have `accessibilityRole` and `accessibilityLabel`
-- [ ] Native boundary inputs validated with Zod

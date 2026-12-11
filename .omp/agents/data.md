@@ -63,13 +63,3 @@ lib/
 ├── db/selects.ts          # Shared Prisma.validator shapes
 └── services/              # One file per model
 ```
-
-## Before finishing
-
-- [ ] `prisma` imported from `@/lib/db` only — never instantiated elsewhere
-- [ ] All DB access through `lib/services/` (module `adapters/` in hexagonal projects), not raw Prisma in routes/actions
-- [ ] `select` or `omit` on every query that could expose sensitive fields
-- [ ] Soft-delete models filtered with `deletedAt: null` in all reads
-- [ ] Every new model has `@@map`, `@@index` on FKs, and `@updatedAt`
-- [ ] Multi-step mutations wrapped in `$transaction`
-- [ ] Migrations via `prisma migrate dev` in dev, `migrate deploy` in prod
