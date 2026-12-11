@@ -6,6 +6,14 @@
 
 ---
 
+## ui-engineering v3.4, split into core + references (2026-12-11)
+
+| Change | Affects |
+|--------|---------|
+| `SKILL.md` goes from 1,122 to 89 lines: the anti-slop checklist, one-line forbidden/required rules and an index of when to read each reference. The rest moved unchanged to `references/` (`design-direction`, `components`, `patterns`, `forms-and-touch`). Ablation (2 UI tasks × 3 runs, Opus 5.5): 0/48 anti-slop violations with the split skill, as with the full one; 18/48 without it | Every UI task: the full detail loads only when the task needs it |
+
+---
+
 ## Best-practices pass: project-setup v1.3, feedback-loop v3.1 (2026-12-11)
 
 From Claude Code's best-practices guide (code.claude.com/docs/en/best-practices).
