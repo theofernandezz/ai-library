@@ -6,6 +6,7 @@ export const PROFILES = {
   'web-app': [
     'nextjs-core', 'database', 'security', 'react-patterns',
     'ui-engineering', 'error-handling', 'testing', 'api-design', 'email', 'env-config',
+    'accessibility', 'performance',
   ],
   mobile: ['react-native', 'state-management', 'performance', 'testing'],
   static: ['nextjs-core', 'ui-engineering', 'seo', 'performance', 'accessibility'],

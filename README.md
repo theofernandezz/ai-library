@@ -106,7 +106,7 @@ Not every project needs all 22 skills. Profiles deploy only the skills relevant 
 
 | Profile | Skills | Best for |
 |---------|--------|----------|
-| `web-app` | nextjs-core, database, security, react-patterns, ui-engineering, error-handling, testing, api-design, email, env-config | Full-stack Next.js applications |
+| `web-app` | nextjs-core, database, security, react-patterns, ui-engineering, error-handling, testing, api-design, email, env-config, accessibility, performance | Full-stack Next.js applications |
 | `mobile` | react-native, state-management, performance, testing | React Native / Expo apps |
 | `static` | nextjs-core, ui-engineering, seo, performance, accessibility | Marketing sites, blogs, landing pages |
 | `api` | api-design, database, security, error-handling, email, env-config | API-only backends |

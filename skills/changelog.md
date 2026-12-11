@@ -6,11 +6,12 @@
 
 ---
 
-## Skill descriptions rewritten (2026-12-11)
+## Skill descriptions rewritten, web-app profile +2 (2026-12-11)
 
 | Change | Affects |
 |--------|---------|
 | Every skill description now follows the official format: what it covers first, then "Use when…" in the words a request would use; filler dropped, `database` (Supabase) and `prisma` no longer overlap on "migrations". 7% shorter in total. A trigger benchmark (5 requests × 2 runs, Opus 5.5) loaded the right skill 8/8 with the new descriptions vs 7/8 with the old | Every session: the skill listing loads on every turn |
+| `web-app` profile adds `accessibility` and `performance` (12 skills) | New deploys and re-deploys with `--profile web-app` |
 
 ---
 

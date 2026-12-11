@@ -15,7 +15,7 @@
 #   --mode <mode>     Deployment mode (default: auto)
 #                       root       → deploy to the repo root (auto is an alias)
 #   --profile <name>  Deploy only skills for a specific project type (default: full)
-#                       web-app    → nextjs, db, auth, ui, testing, api, email (10 skills)
+#                       web-app    → nextjs, db, auth, ui, testing, api, email, a11y, perf (12 skills)
 #                       mobile     → react-native, state, performance, testing (4 skills)
 #                       static     → nextjs, ui, seo, performance, a11y (5 skills)
 #                       api        → api-design, db, security, error-handling, email (6 skills)
@@ -60,7 +60,7 @@ SKIPPED=0
 ERRORS=0
 
 # ── Skill Profiles ─────────────────────────────────────────────────────────────
-PROFILE_WEB_APP="nextjs-core database security react-patterns ui-engineering error-handling testing api-design email env-config"
+PROFILE_WEB_APP="nextjs-core database security react-patterns ui-engineering error-handling testing api-design email env-config accessibility performance"
 PROFILE_MOBILE="react-native state-management performance testing"
 PROFILE_STATIC="nextjs-core ui-engineering seo performance accessibility"
 PROFILE_API="api-design database security error-handling email env-config"
@@ -206,7 +206,7 @@ Options:
   --mode <mode>     Deployment mode (default: auto)
                       root       → deploy to the repo root (auto is an alias)
   --profile <name>  Deploy only skills for a specific project type (default: full)
-                      web-app    → nextjs, db, auth, ui, testing, api, email (10 skills)
+                      web-app    → nextjs, db, auth, ui, testing, api, email, a11y, perf (12 skills)
                       mobile     → react-native, state, performance, testing (4 skills)
                       static     → nextjs, ui, seo, performance, a11y (5 skills)
                       api        → api-design, db, security, error-handling, email (6 skills)
