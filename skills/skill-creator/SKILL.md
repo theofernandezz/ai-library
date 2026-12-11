@@ -1,5 +1,5 @@
 ---
-name: Skill Creator - Meta Skill
+name: skill-creator
 description: |
   Template and instructions for creating new skills following the library's standards.
   Trigger: Activated when user asks to "create a new skill" or "add a new rule".
