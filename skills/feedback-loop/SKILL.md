@@ -2,14 +2,14 @@
 name: feedback-loop
 description: |
   Meta-skill for continuous improvement of the AI library. Files a GitHub issue on
-  theofernandezz/ai-library when skills fail, are missing, or are stale — from wherever
-  the session is running, so a signal from a project or session you don't remember still
-  reaches you. Falls back to a local skills/improvements.md entry if gh isn't available.
-  Trigger: Activated mid-task when hitting a gap, and after completing significant tasks.
+  theofernandezz/ai-library when skills fail, are missing, or are stale, once the user
+  agrees to a suggestion made at the end of the reply. Falls back to a local
+  skills/improvements.md entry if gh isn't available.
+  Trigger: The user agreed to file a signal suggested at the end of a reply.
 license: MIT
 metadata:
   author: ai-library
-  version: "3.0"
+  version: "3.1"
   scope: [root]
   auto_invoke:
     - "After completing a feature"
@@ -21,15 +21,15 @@ metadata:
 
 # Feedback Loop - Self-Improvement
 
-> **Core Principle:** The library improves from real usage. File signals immediately when you hit a gap — don't wait until the end of the task, and don't let them die in a project you'll forget you were in.
+> **Core Principle:** The library improves from real usage. Note a signal when you hit a gap, and suggest it at the end of your reply in one line (skill + what was wrong). File it only once the user agrees — an issue on a public repo is outward-facing, so it's their call.
 
 ---
 
-## 🚨 Signal Types (file immediately mid-task)
+## Signal Types (note mid-task, suggest at the end)
 
 These are runtime signals for when skills fail during actual work.
 
-| Signal | When to file |
+| Signal | When to suggest it |
 | ------ | ------------- |
 | `SIGNAL:gap` | Loaded a skill but it was missing a pattern you needed |
 | `SIGNAL:missing` | Needed a skill that doesn't exist in this library |
@@ -37,7 +37,7 @@ These are runtime signals for when skills fail during actual work.
 | `SIGNAL:conflict` | Two loaded skills gave contradictory guidance |
 | `SIGNAL:unclear` | A skill rule was ambiguous and you had to guess the intent |
 
-### How to file one
+### How to file one (after the user agrees)
 
 1. **Check for a duplicate first:**
    ```bash
@@ -116,7 +116,7 @@ After completing any significant task, run this 4-question self-check:
    → If yes: file SIGNAL:unclear
 ```
 
-If all four answers are "no", no issue needed.
+Any "yes" goes into the end-of-reply suggestion. If all four answers are "no", there's nothing to suggest.
 
 ---
 
@@ -153,4 +153,4 @@ When you next sit down to improve the library:
 
 ---
 
-*Skill Version: 3.0.0 | Meta-skill for library evolution via GitHub issues, with local-file fallback*
+*Skill Version: 3.1.0 | Meta-skill for library evolution via GitHub issues, with local-file fallback*

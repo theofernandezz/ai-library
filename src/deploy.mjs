@@ -267,17 +267,17 @@ function generateProjectClaudeMd(ctx, libraryDir, target) {
      If yes, read skills/project-setup/SKILL.md and run its Interview Protocol — one question
      at a time, editing this file after each answer. If no, drop it and continue normally. -->
 
-### Stack
-- Framework:
-- Database:
-- Auth:
-- Styling:
+### Commands
+<!-- Test (all and one file), typecheck, lint, dev — and anything they need first -->
 
 ### Key decisions
 <!-- Why did you choose this stack? Any non-obvious architectural decisions? -->
 
 ### Domain conventions
 <!-- Naming, patterns, or rules specific to this project -->
+
+### Gotchas
+<!-- Places where the code misleads: looks unused but isn't, a check that passes when it shouldn't -->
 
 ### Constraints
 <!-- Performance requirements, compliance, deadlines, etc. -->

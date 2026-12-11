@@ -24,7 +24,7 @@ Never cut validation at trust boundaries, error handling, security, or accessibi
 
 ## Delegation
 
-- **Inline by default, whatever the file count.** Delegating a sequential change costs ~2× and doesn't shrink your context — routing and reviewing it reads the same code. Delegate (`Agent` tool, `subagent_type: <domain>`) only when independent pieces split into disjoint file sets that can run in parallel, or your context is already heavy (long session, large reads) and the task can be handed off whole with a spec.
+- **Inline by default, whatever the file count.** Delegating a sequential change costs ~2× and doesn't shrink your context — routing and reviewing it reads the same code, and compaction already handles long sessions. Delegate (`Agent` tool, `subagent_type: <domain>`) only when independent pieces split into disjoint file sets that can run in parallel, or for a review that needs fresh eyes (`verifier`).
 - **Size the spec to the risk** with skill `spec-driven`: none for clear reversible work, a mini-spec for uncertain work, a full `specs/<slug>.md` for anything costly to revert (schema, auth, payments, public contracts) or split across 2+ subagents. Anything handed to a subagent or `verifier` is persisted there.
 - **What to pass:** the spec slice (or the request verbatim) plus paths — never your own reasoning about the code. Don't read the agent's file first.
 - **Parallel only with disjoint file sets.**
@@ -43,7 +43,7 @@ Run `verifier` after a fix, feature, or refactor — skip it for docs/comments/f
 ## Library upkeep
 
 - **Only inside the `ai-library` repo:** check open issues (`gh issue list --repo theofernandezz/ai-library --state open`), `skills/improvements.md`, and `skills/changelog.md`, and apply what's relevant. In other projects, each skill's "What's New" table covers its changes when it loads.
-- When a loaded skill is missing a pattern, outdated, ambiguous, or contradicts another — or a needed skill doesn't exist — load skill `feedback-loop` and file the signal immediately.
+- When a loaded skill is missing a pattern, outdated, ambiguous, or contradicts another — or a needed skill doesn't exist — note it, and at the end of your reply suggest filing it in one line (skill + what was wrong). File it with skill `feedback-loop` only if the user agrees — it opens an issue on a public repo.
 - Library maintenance: `skill-creator` (new skill), `./skills/skill-sync/assets/sync.sh` (registration check).
 
 ---

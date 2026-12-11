@@ -15,8 +15,8 @@ export function printNextSteps({ targetRepo, dryRun, claudeMdGenerated }) {
 
   if (claudeMdGenerated) {
     lines.push('')
-    lines.push('2. Fill in the "Project Context" section at the top of CLAUDE.md — Stack,')
-    lines.push('   Key decisions, Domain conventions, Constraints. That\'s what the AI')
+    lines.push('2. Fill in the "Project Context" section at the top of CLAUDE.md — Commands,')
+    lines.push('   Key decisions, Domain conventions, Gotchas, Constraints. That\'s what the AI')
     lines.push('   can\'t infer on its own; everything below it is the library, don\'t edit it.')
   } else {
     lines.push('')

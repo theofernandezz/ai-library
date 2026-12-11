@@ -6,6 +6,19 @@
 
 ---
 
+## Best-practices pass: project-setup v1.3, feedback-loop v3.1 (2026-12-11)
+
+From Claude Code's best-practices guide (code.claude.com/docs/en/best-practices).
+
+| Change | Affects |
+|--------|---------|
+| Delegation no longer has a "context is heavy" reason — compaction handles long sessions; delegate for parallel disjoint work or a fresh-eyes review | `CLAUDE.md`, `AGENTS.md` (re-deploy to pick it up) |
+| Project Context template: `Stack` replaced by `Commands` (test, one test, typecheck, lint); new `Gotchas` section. Stack choices go in Key decisions with the why | `project-setup`, `deploy.sh`, `src/deploy.mjs` — new CLAUDE.md files only; existing project context is never overwritten |
+| Optional `Stop` hook template in `project-setup`: typecheck + lint must pass before Claude finishes | Projects that opt in |
+| `feedback-loop` no longer files issues on its own: Claude suggests the signal at the end of its reply and files it only if the user agrees | Every session that hits a skill gap |
+
+---
+
 ## Verification by evidence: spec-driven v1.6, testing v3.1, project-setup v1.2 (2026-12-11)
 
 From "How the Claude Code team thinks about verification" (claude.dev, 2026-11-16).

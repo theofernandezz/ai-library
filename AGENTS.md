@@ -48,10 +48,7 @@ AGENTS.md (Orchestrator Agent - OA)
 
 **Inline by default, whatever the file count.** Do the change yourself, following the domain's agent doc. Delegating a sequential change costs ~2× and doesn't shrink your context — routing and reviewing it reads the same code.
 
-Run a domain agent as a separate subagent only if your tool supports subagents and either:
-
-- independent pieces split into disjoint file sets that can run in parallel, or
-- your context is already heavy (long session, large reads) and the task can be handed off whole with a spec (`skills/spec-driven`).
+Run a domain agent as a separate subagent only if your tool supports subagents and independent pieces split into disjoint file sets that can run in parallel. A long session is not a reason to delegate — compaction already handles it.
 
 Domain → agent: UI/Frontend → ui · Backend/Server → backend · Authentication → auth · Testing → testing · Prisma/data modeling → data · commits/branches/PRs → git · React Native/Expo → mobile.
 
