@@ -155,9 +155,9 @@ When creating a skill, determine its category:
 
 ## 📝 Writing Guidelines
 
-### Agents Are Lean
+### No Domain Agents
 
-Agents (`.claude/agents/*.md`) are **routing context only** — ~75 lines max. They define the role, core rules, file structure, and a checklist. All code examples, detailed patterns, and anti-patterns live in the SKILL.md files, not in the agent. The agent declares which skills it orchestrates via the `skills:` frontmatter field for automatic lazy loading.
+A new domain gets skills, not a subagent: there are no per-domain agents (delegating to them cost ~2× with no quality gain). Add the skill to its domain's row in `AGENTS.md`.
 
 ### Rule Clarity
 

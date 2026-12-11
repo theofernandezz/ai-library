@@ -73,6 +73,8 @@ Examples for each: `references/patterns.md`.
 
 - Assemble `className` with `cn()`, so conflicting Tailwind classes merge instead of both applying.
 - Composition over configuration: small components composed together, not one component with many props.
+- React 19: named imports (`import { useState } from 'react'`), never `import React`.
+- Values known only at runtime (a width from state) go in `style`; `className` holds static and conditional classes.
 
 Examples, glassmorphism, micro-interactions and Tailwind v4 keyframes: `references/patterns.md`.
 

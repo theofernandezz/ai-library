@@ -219,14 +219,16 @@ No importa cuán "simple" parezca la tarea. Sin excepciones.
 
 ---
 
-## Delegación por Dominio
+## Skills por Dominio
 
-| Dominio | Agente | Cuándo usarlo |
-|---------|--------|---------------|
-| **UI/Frontend** | `agents/ui.md` | Componentes, estilos, accesibilidad |
-| **Backend/Server** | `agents/backend.md` | Server Actions, APIs, database |
-| **Auth** | `agents/auth.md` | Autenticación, autorización, RLS |
-| **Testing** | `agents/testing.md` | Tests unitarios, integración, E2E |
+No hay subagentes por dominio: el trabajo se hace inline cargando las skills del dominio (mapa completo en `AGENTS.md`).
+
+| Dominio | Skills | Cuándo |
+|---------|--------|--------|
+| **UI/Frontend** | `ui-engineering`, `react-patterns`, `accessibility` | Componentes, estilos, accesibilidad |
+| **Backend/Server** | `nextjs-core`, `database`, `api-design` | Server Actions, APIs, database |
+| **Auth** | `security`, `database` | Autenticación, autorización, RLS |
+| **Testing** | `testing` | Tests unitarios, integración, E2E |
 
 ---
 

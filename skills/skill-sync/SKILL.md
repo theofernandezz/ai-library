@@ -54,6 +54,6 @@ Exit `0` when everything is registered; exit `1` and one `✗` line per missing 
 ## Checklist After Creating a Skill
 
 - [ ] Added to the five files above
-- [ ] Added to the `skills:` frontmatter of the relevant agent in `.claude/agents/`
+- [ ] Added to its domain's row in `AGENTS.md`
 - [ ] Added a row to `skills/changelog.md`
 - [ ] `./skills/skill-sync/assets/sync.sh` exits `0`

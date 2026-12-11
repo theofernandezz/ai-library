@@ -12,7 +12,7 @@ metadata:
   auto_invoke:
     - "About to delegate a non-trivial or multi-domain task to a subagent"
     - "Task requirements are ambiguous and haven't been pinned down yet"
-    - "A full-stack feature spans two or more domain subagents"
+    - "A full-stack feature spans data, server and UI"
     - "Before invoking the verifier agent — it checks diffs against the spec"
 ---
 
@@ -94,7 +94,7 @@ Costly-to-revert decisions (schema, auth, contracts) still get fixed in the firs
 
 ### Delegating
 
-Pass each subagent only its slice of the spec, `## Why` included — never the orchestrator's own reasoning about the code. Sequential steps (`data` → `backend` → `ui`) each get the previous step's concrete output (paths, exported names) added to their slice; the spec fixes intent, not implementation. See `CLAUDE.md`'s "Delegation".
+Pass each subagent only its slice of the spec, `## Why` included, plus the skills its piece needs — never the orchestrator's own reasoning about the code. The spec fixes intent, not implementation. See `CLAUDE.md`'s "Delegation".
 
 ### Verifying
 
@@ -134,10 +134,11 @@ Max 10,000 rows — over that, typed error, never a silent truncation.
 - [ ] Each criterion above has a test exercising it
 ```
 
-1. `data` (or `backend` if the project uses Supabase instead of Prisma) — schema + migration
-2. `backend` — gets the Scope + Constraints slice, implements `exportProjectsCsv()`
-3. `ui` — gets the Scope slice plus the exact signature `backend` just produced, builds the button
-4. `testing` — gets the Acceptance criteria checklist verbatim, one test per line
-5. `verifier` — gets the full spec + the combined diff, reports PASS/FAIL per criterion
+Done inline, one layer at a time, loading each layer's skills as you reach it:
 
-Each step's subagent needs the previous step's output (file paths, exported names) explicitly passed in its prompt — it has no way to infer them from a step it never saw.
+1. Server — `exportProjectsCsv()` against the Scope and Constraints (`nextjs-core`, `security`)
+2. UI — the button, built on the exact signature from step 1 (`ui-engineering`)
+3. Tests — one per acceptance criterion (`testing`)
+4. Gate — tests, typecheck, lint, and the button clicked in the running app
+
+No schema change and nothing costly to revert, so no `verifier`. If the feature needed a migration, the spec would go to `verifier` with the combined diff, PASS/FAIL per criterion.

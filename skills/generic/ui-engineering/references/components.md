@@ -81,6 +81,7 @@ components/
 ├── patterns/              # Composed patterns (mix both)
 │   ├── hero-section.tsx   # Aceternity background + Shadcn CTAs
 │   └── feature-card.tsx   # Aceternity effects + Shadcn content
+├── shared/                # Used by 2+ features
 └── [feature]/
     └── ...
 ```

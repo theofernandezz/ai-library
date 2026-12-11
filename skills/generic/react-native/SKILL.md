@@ -6,7 +6,7 @@ description: |
 license: MIT
 metadata:
   author: ai-library
-  version: "1.0"
+  version: "1.1"
   scope: [root, ui]
   auto_invoke:
     - "Building React Native apps"
@@ -54,6 +54,8 @@ const { data: feed, isLoading } = useQuery({
   queryFn: fetchFeed,
 });
 ```
+
+Writes go through `useMutation`; the query layer owns loading and error state, so screens don't track them by hand.
 
 ### 3. Never Inline Large Dynamic Style Objects in Render Loops
 
@@ -138,6 +140,8 @@ features/
 
 ### 4. Performance-Safe Lists
 
+Long lists (100+ items) use FlashList (`@shopify/flash-list`). Standard lists use a FlatList with these props:
+
 ```tsx
 <FlatList
   data={messages}
@@ -182,4 +186,4 @@ const parsedLocation = locationPayloadSchema.parse(nativeLocationPayload);
 - Verification cadence: 7 days
 - Owner: @mobile
 
-Skill Version: 1.0.0 | Compatible with React Native 0.84+ and Expo SDK 55+
+Skill Version: 1.1.0 | Compatible with React Native 0.84+ and Expo SDK 55+

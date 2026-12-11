@@ -61,3 +61,26 @@ GEMINI.md
 
 # typescript skill (removed: an ablation pilot showed it changed nothing over CLAUDE.md's type rules)
 skills/generic/typescript
+
+# domain and git subagents (removed: benchmarks showed delegating cost ~2x with no quality gain; their rules live in the skills)
+agents/ui.md
+.claude/agents/ui.md
+.omp/agents/ui.md
+agents/backend.md
+.claude/agents/backend.md
+.omp/agents/backend.md
+agents/auth.md
+.claude/agents/auth.md
+.omp/agents/auth.md
+agents/data.md
+.claude/agents/data.md
+.omp/agents/data.md
+agents/testing.md
+.claude/agents/testing.md
+.omp/agents/testing.md
+agents/mobile.md
+.claude/agents/mobile.md
+.omp/agents/mobile.md
+agents/git.md
+.claude/agents/git.md
+.omp/agents/git.md

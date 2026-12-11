@@ -6,7 +6,7 @@ AI development library -- skills and agents for Claude Code, omp, Cursor, and Co
 
 ## What is this
 
-ai-library is a portable set of coding standards, patterns, and specialized agents that you deploy into any project. Instead of repeating the same instructions in every repository ("use Zod for validation", "no `any` types", "Server Components by default"), you deploy the library once and the AI already knows how to work.
+ai-library is a portable set of coding standards, patterns, and a review subagent that you deploy into any project. Instead of repeating the same instructions in every repository ("use Zod for validation", "no `any` types", "Server Components by default"), you deploy the library once and the AI already knows how to work.
 
 The core idea: **code patterns should be version-controlled and shared, not typed into chat every session.** Each pattern is a "skill" -- a self-contained document that tells the AI exactly how to write code in a specific domain. Skills are loaded on demand, so the AI only reads what it needs for the current task.
 
@@ -24,11 +24,7 @@ Skills are loaded lazily: the AI consults a lightweight index to know what exist
 
 ### Agents
 
-Agents are specialists that orchestrate multiple skills. Instead of loading 5 skills manually for a backend task, the `backend` agent knows which skills apply and loads them as needed. Agents are lean (~75 lines) -- they define the role, core rules, and a checklist. The detailed patterns live in the skills.
-
-### Agent Teams
-
-For larger tasks, agents work as a team. The developer acts as Team Lead, coordinating specialized agents (ui, backend, auth, testing, etc.) that work in parallel on different parts of the feature. Each agent follows the same skills and standards, ensuring consistency across the codebase.
+The library ships one subagent: `verifier`, a fresh-context review for changes that are costly to revert. Domain work (UI, backend, auth, data, tests, mobile, git) is done inline with that domain's skills — `AGENTS.md` maps each domain to its skills. Earlier versions shipped one subagent per domain, plus one for git; two benchmarks found that delegating cost ~2× with no quality gain, so they were removed.
 
 ## Skills included
 
@@ -61,14 +57,7 @@ For larger tasks, agents work as a team. The developer acts as Team Lead, coordi
 
 | Agent | Specialization | When to use |
 |-------|---------------|-------------|
-| `ui` | React, Tailwind, animations, accessibility | Creating or modifying UI components |
-| `backend` | Server Actions, APIs, database, business logic | Server-side code in `lib/` |
-| `auth` | Supabase Auth, RLS, sessions, middleware | Login flows, route protection, permissions |
-| `data` | Prisma schema, migrations, service layer | Database modeling and queries |
-| `testing` | Vitest, Playwright, MSW | Writing or fixing tests |
-| `mobile` | React Native, Expo, native APIs | Mobile app development |
-| `git` | Conventional Commits, branching, PRs | Commits, branches, pull requests |
-| `verifier` | Fresh-context diff review against the request/spec | After any agent finishes, before calling it done |
+| `verifier` | Fresh-context diff review against the request/spec | Changes with a spec that are costly to revert (auth, payments, migrations, public contracts), or when you ask for a review |
 
 ## Quick start
 
@@ -123,24 +112,9 @@ Not every project needs all 22 skills. Profiles deploy only the skills relevant 
 | `api` | api-design, database, security, error-handling, email, env-config | API-only backends |
 | `full` | All 22 skills | When you need everything (default) |
 
-## Agent Teams
-
-For complex features, you can use Agent Teams -- a persistent team where the developer is the Team Lead and agents are specialized developers.
-
-```
-Team Lead (you)
-  |-- ui agent        -> components, styles, animations
-  |-- backend agent   -> server actions, business logic
-  |-- auth agent      -> authentication, RLS policies
-  |-- testing agent   -> tests for all layers
-  |-- verifier agent  -> reviews the diff against the spec
-```
-
-The Team Lead breaks down the task, assigns work to agents, and reviews their output. Agents work in parallel, each following the same skills and standards.
-
 ## Using with omp
 
-A root-mode deploy also works in [omp](https://omp.sh): omp reads `AGENTS.md` and `.claude/skills/` as they are, and the same 8 agents ship in `.omp/agents/` (omp doesn't scan `.claude/agents/`). `generate-agents.sh` derives them from `.claude/agents/*.md`: Claude Code's `model: sonnet` becomes `anthropic/claude-sonnet-5-5`, `effort` becomes `thinking-level`, and `skills` becomes `autoload-skills`. Log in with `omp login` (Claude Pro/Max OAuth or an API key).
+A root-mode deploy also works in [omp](https://omp.sh): omp reads `AGENTS.md` and `.claude/skills/` as they are, and the `verifier` agent ships in `.omp/agents/` (omp doesn't scan `.claude/agents/`). `generate-agents.sh` derives them from `.claude/agents/*.md`: Claude Code's `model: sonnet` becomes `anthropic/claude-sonnet-5-5`, `effort` becomes `thinking-level`, and `skills` becomes `autoload-skills`. Log in with `omp login` (Claude Pro/Max OAuth or an API key).
 
 omp does not read the root `CLAUDE.md` — only `AGENTS.md`. `AGENTS.md` carries the same delegation rule (inline by default) and a short version of the `verifier` step.
 
@@ -149,7 +123,6 @@ The project meta-skills `spec-driven`, `feedback-loop` and `project-setup` also 
 ## Requirements
 
 - **Claude Code** v2.1.32 or later
-- For Agent Teams: set `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`
 - Works with any project that uses an AI coding assistant
 
 ## Contributing
@@ -159,7 +132,7 @@ To add a new skill:
 1. Read `skills/skill-creator/SKILL.md` -- it has the template and guidelines
 2. Create your skill in `skills/generic/<skill-name>/SKILL.md`, with `name: <skill-name>` in the frontmatter (omp matches skills by it)
 3. Add it to `skills/_index.md`
-4. Add it to the relevant agent's `skills:` frontmatter in `.claude/agents/`
+4. Add it to its domain's row in `AGENTS.md`
 5. Run `./skills/skill-sync/assets/sync.sh` to check the skill is registered everywhere
 
 When removing a skill or agent from the library, add every path it was deployed to (root, `.claude/`, `.omp/`) to `deprecated-paths.txt` — deploys only clean up what is listed there.

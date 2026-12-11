@@ -6,7 +6,7 @@ description: |
 license: MIT
 metadata:
   author: ai-library
-  version: "2.0"
+  version: "2.1"
   scope: [root]
   auto_invoke:
     - "Making commits"
@@ -179,6 +179,8 @@ git add components/ui/button.tsx lib/utils/cn.ts
 
 ## 📋 Pull Request Template
 
+Keep the PR title under 70 characters, so it isn't truncated in GitHub's lists.
+
 ```markdown
 ## Description
 <!-- Brief description of changes -->
@@ -334,4 +336,4 @@ export default {
 
 ---
 
-*Skill Version: 2.0.0*
+*Skill Version: 2.1.0*

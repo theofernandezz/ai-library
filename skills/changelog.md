@@ -6,11 +6,13 @@
 
 ---
 
-## Conditional verifier: spec-driven v1.7 (2026-12-11)
+## No domain subagents, conditional verifier: spec-driven v1.7 (2026-12-11)
 
 | Change | Affects |
 |--------|---------|
 | `verifier` runs only on spec-first work that is costly to revert (auth/RLS, payments, schema/migrations, public contracts) or when the user asks. A benchmark (8 tasks incl. 3 trap tasks × 3 runs, Opus 5.5) got 100% without it on every task; with it, +43% cost and +63% time, no gain. Routine changes: tests, typecheck, lint and the running app | `CLAUDE.md`, `AGENTS.md`, `spec-driven` |
+| The `ui`, `backend`, `auth`, `data`, `testing`, `mobile` and `git` subagents are gone; domain work is done inline with the domain's skills (`AGENTS.md` maps each domain to its skills). The few rules only an agent had moved to `ui-engineering` v3.4, `react-native` v1.1 and `git-workflow` v2.1. `verifier` is the only subagent left | Re-deploying moves the old agent files into `.ai-library-backup/` (listed in `deprecated-paths.txt`) |
+| `spec-driven`'s full-stack example is done inline, layer by layer | Full-stack features |
 
 ---
 

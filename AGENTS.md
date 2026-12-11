@@ -14,43 +14,27 @@
 
 ---
 
-## 🤖 Specialized Agents
+## 🤖 Domains and Skills
 
-When a task falls into a specific domain, **read its specialized agent doc** — it lists the conventions and skills for that domain:
+When a task falls into a domain, load its skills. Where a domain has its own `<domain>/AGENTS.md`, it lists which skill covers which action:
 
-| Domain             | Agent                                     | Claude Code Agent                        | Skills Orchestrated                                         |
-| ------------------ | ----------------------------------------- | ---------------------------------------- | ----------------------------------------------------------- |
-| **UI/Frontend**    | [`/ui/AGENTS.md`](ui/AGENTS.md)           | [`agents/ui.md`](agents/ui.md)           | ui-engineering, react-patterns, testing         |
-| **Backend/Server** | [`/backend/AGENTS.md`](backend/AGENTS.md) | [`agents/backend.md`](agents/backend.md) | nextjs-core, database, security, error-handling |
-| **Auth**           | [`/auth/AGENTS.md`](auth/AGENTS.md)       | [`agents/auth.md`](agents/auth.md)       | database, security, error-handling, nextjs-core             |
-| **Testing**        | [`/testing/AGENTS.md`](testing/AGENTS.md) | [`agents/testing.md`](agents/testing.md) | testing, react-patterns                         |
-| **Data/Prisma**    | —                                          | [`agents/data.md`](agents/data.md)       | prisma, database, hexagonal-architecture, error-handling |
-| **Git**            | —                                          | [`agents/git.md`](agents/git.md)         | git-workflow                                                 |
-| **Mobile**         | —                                          | [`agents/mobile.md`](agents/mobile.md)   | react-native, state-management, performance, testing |
+| Domain             | Domain doc                                | Skills                                                    |
+| ------------------ | ----------------------------------------- | --------------------------------------------------------- |
+| **UI/Frontend**    | [`/ui/AGENTS.md`](ui/AGENTS.md)           | ui-engineering, ux, react-patterns, accessibility, performance, seo, i18n, nextjs-core |
+| **Backend/Server** | [`/backend/AGENTS.md`](backend/AGENTS.md) | nextjs-core, database, api-design, security, error-handling, email, hexagonal-architecture |
+| **Auth**           | [`/auth/AGENTS.md`](auth/AGENTS.md)       | security, database, nextjs-core, error-handling           |
+| **Testing**        | [`/testing/AGENTS.md`](testing/AGENTS.md) | testing, react-patterns                                   |
+| **Data/Prisma**    | —                                         | prisma, database, hexagonal-architecture, error-handling  |
+| **Git**            | —                                         | git-workflow                                              |
+| **Mobile**         | —                                         | react-native, state-management, performance, testing      |
 
-> **Note:** Files in `/agents/` are **generated** from `.claude/agents/*.md` (the source of truth) — don't edit them by hand. Claude Code invokes `.claude/agents/*.md` directly as real subagents; tools without subagent support read the generated `/agents/*.md` docs instead. omp reads its own generated copies in `.omp/agents/*.md`.
-> **Data/Prisma, Git, and Mobile don't have a `/<domain>/AGENTS.md`** — that per-scope doc layer only exists for ui/backend/auth/testing today. Use `agents/*.md` directly for these three.
-> There is no `feature` agent — a full-stack feature is done inline like any other change; when it is delegated, it goes sequentially across `data`/`backend` → `ui` → `testing`, coordinated by the orchestrator (see `CLAUDE.md`'s "Full-stack features" section).
-
-### Agent Hierarchy
-
-```
-AGENTS.md (Orchestrator Agent - OA)
-    │
-    ├─► Specialized Agent (AGENT.md)
-    │       │
-    │       └─► Loads relevant Skills (SKILL.md)
-    │
-    └─► For simple tasks, go directly to Skills
-```
+> There are no per-domain subagents: two benchmarks found that delegating cost ~2× with no quality gain, so domain work is done inline with the domain's skills. The one subagent left, `verifier`, is defined in `.claude/agents/verifier.md`; `agents/verifier.md` and `.omp/agents/verifier.md` are **generated** from it, so don't edit those by hand.
 
 ### Delegation Rules
 
-**Inline by default, whatever the file count.** Do the change yourself, following the domain's agent doc. Delegating a sequential change costs ~2× and doesn't shrink your context — routing and reviewing it reads the same code.
+**Inline by default, whatever the file count.** Do the change yourself, with the domain's skills loaded. Delegating a sequential change costs ~2× and doesn't shrink your context — routing and reviewing it reads the same code.
 
-Run a domain agent as a separate subagent only if your tool supports subagents and independent pieces split into disjoint file sets that can run in parallel. A long session is not a reason to delegate — compaction already handles it.
-
-Domain → agent: UI/Frontend → ui · Backend/Server → backend · Authentication → auth · Testing → testing · Prisma/data modeling → data · commits/branches/PRs → git · React Native/Expo → mobile.
+Hand work to a separate subagent only if your tool supports subagents and independent pieces split into disjoint file sets that can run in parallel; give each one the skills its piece needs. A long session is not a reason to delegate — compaction already handles it.
 
 ### Verification before "done"
 
